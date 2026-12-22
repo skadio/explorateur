@@ -3,6 +3,13 @@ CHANGELOG
 =========
 
 -------------------------------------------------------------------------------
+December 22, 2026 1.4.0
+-------------------------------------------------------------------------------
+- Fixed A* search issue
+- Added Dijskra shortest path algorithm, example, test
+- Split BestFirst into MinFirst and MaxFirst
+
+-------------------------------------------------------------------------------
 August 22, 2025 1.3.0
 -------------------------------------------------------------------------------
 - Added Branch and Bound algorithm using Google OR-Tools as the linear programming solver.
