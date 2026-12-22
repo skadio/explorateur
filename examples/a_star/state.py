@@ -49,6 +49,13 @@ class MyState(BaseState):
     def is_terminate(self, goal_state: Optional["MyState"]) -> bool:
         return goal_state is not None and self.v == goal_state.v
 
+    # Check whether a state is the solution/termination
+    def is_terminate(self, goal_state: 'MyState') -> bool:
+        if goal_state:
+            return self.v == goal_state.v
+        return False
+
+    # Execute the move on the state, return success flag
     def execute(self, move: MyMove) -> bool:
         # A cheaper route may have superseded this entry while it waited in the heap.
         if move.path_cost != self.context.best_cost[move.u]:
