@@ -25,7 +25,7 @@ def main():
     args = {
         "initial_state": MyState("Arad", context),
         "goal_state": MyState("Bucharest", context),
-        "exploration_type": ExplorationType.BestFirst(),
+        "exploration_type": ExplorationType.MinFirst(),
         # The example handles graph duplicates by path cost and can reopen a city.
         "search_type": SearchType.TreeSearch(),
         "is_solution_path": True,

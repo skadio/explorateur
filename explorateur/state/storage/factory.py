@@ -1,6 +1,6 @@
 from explorateur.state.storage.queue import Queue
 from explorateur.state.storage.stack import Stack
-from explorateur.state.storage.priority_queue import PriorityQueue
+from explorateur.state.storage.priority_queue import MinPriorityQueue, MaxPriorityQueue
 from explorateur.state.storage.hash import HashSet
 from explorateur.state.storage.base_storage import BaseStorage
 from explorateur.search.exploration_type import ExplorationType
@@ -12,10 +12,11 @@ from typing import Union, Optional
 class StorageFactory:
     """ A factory class for creating different types of storage objects."""
 
-    factory = {ExplorationType.BestFirst: PriorityQueue,
-               ExplorationType.BreadthFirst: Queue,
+    factory = {ExplorationType.BreadthFirst: Queue,
                ExplorationType.DepthFirst: Stack,
-               SearchType.GraphSearch: HashSet}
+               SearchType.GraphSearch: HashSet,
+               ExplorationType.MinFirst: MinPriorityQueue,
+               ExplorationType.MaxFirst: MaxPriorityQueue}
 
     @staticmethod
     def create(storage_type: Union[All_Exploration_Types, SearchType.GraphSearch]) -> Optional[BaseStorage]:

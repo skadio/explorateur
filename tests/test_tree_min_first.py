@@ -5,9 +5,9 @@ from tests.test_base import BaseTest, MyState, MyMove
 from explorateur import Explorateur, ExplorationType, SearchType
 
 
-class TreeBestTest(BaseTest):
+class TreeMinTest(BaseTest):
 
-    def test_tree_best_feasible(self):
+    def test_tree_min_feasible(self):
         # Explorateur
         explorer = Explorateur(is_verbose=True)
 
@@ -20,13 +20,13 @@ class TreeBestTest(BaseTest):
         self.search(explorer,
                     initial_state,
                     goal_state=None,
-                    exploration_type=ExplorationType.BestFirst(),
+                    exploration_type=ExplorationType.MinFirst(),
                     search_type=SearchType.TreeSearch(),
                     is_solution_path=True,
                     max_depth=100,
                     max_moves=100,
                     max_runtime=100,
-                    dot_filename=os.path.join(Constants.TEST_DATA_DIR, "tree_best_first.dot"),
+                    dot_filename=os.path.join(Constants.TEST_DATA_DIR, "tree_min_first.dot"),
                     is_verbose=True)
 
         # Solution label

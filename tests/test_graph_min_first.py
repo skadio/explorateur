@@ -26,7 +26,7 @@ class GraphBestTest(BaseTest):
         #             max_depth=100,
         #             max_moves=100,
         #             max_runtime=100,
-        #             dot_filename=os.path.join(Constants.TEST_DATA_DIR, "graph_best_first.dot"),
+        #             dot_filename=os.path.join(Constants.TEST_DATA_DIR, "graph_min_first.dot"),
         #             is_verbose=True)
         #
         # # Solution label

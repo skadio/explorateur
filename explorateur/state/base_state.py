@@ -17,7 +17,7 @@ class BaseState(metaclass=abc.ABCMeta):
             For example, this can store variable and value assignments in the current state.
         """
         self.id: int = -1
-        self._transition: Optional[Transition] = None
+        self.transition: Optional[Transition] = None
 
     @abc.abstractmethod
     def execute(self, move: BaseMove) -> bool:
@@ -77,9 +77,9 @@ class BaseState(metaclass=abc.ABCMeta):
         """
         Return the objective value of the state.
 
-        Best-First Search requires an evaluation of states for ranking.
-        By default, Best-First Search is set to minimization.
-        To maximize, multiply your objective by -1.  
+        Min-First and Max-First Search require an evaluation of states for ranking.
+        The exploration type determines whether lower or higher objective values
+        are preferred; return the natural objective value here.
 
         Note, if this function returns the same value for two states
         there will be an error because there is no comparator between abstract Base States.

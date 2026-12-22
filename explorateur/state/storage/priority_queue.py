@@ -8,14 +8,18 @@ from explorateur.state.base_state import BaseState
 # Alternatively, we can use queue.PriorityQueue which is thread-safe
 # For single-thread applications, heapq is more efficient
 class PriorityQueue(BaseStorage):
-    """  Class representing a priority queue. Root is the smallest element. """
+    """Class representing a priority queue ordered by an objective value."""
 
     def __init__(self):
         super().__init__()
         self.storage: List[BaseState] = list()
 
+    @staticmethod
+    def _priority(objective: float) -> float:
+        return objective
+
     def insert(self, state: BaseState):
-        heapq.heappush(self.storage, (state.get_objective(), state))
+        heapq.heappush(self.storage, (self._priority(state.get_objective()), state))
 
     def remove(self) -> BaseState:
         """ Removes a state from the priority queue."""
@@ -33,3 +37,15 @@ class PriorityQueue(BaseStorage):
             return self.storage[self.storage.index(state)]
         except ValueError:
             return None
+
+
+class MinPriorityQueue(PriorityQueue):
+    """Priority queue that removes the state with the lowest objective first."""
+
+
+class MaxPriorityQueue(PriorityQueue):
+    """Priority queue that removes the state with the highest objective first."""
+
+    @staticmethod
+    def _priority(objective: float) -> float:
+        return -objective
