@@ -23,7 +23,7 @@ def main():
         # Each vertex is expanded once, so each edge can queue at most one move.
         "max_moves": 1 + sum(len(edges) for edges in graph.values()),
         "max_runtime": None,
-        "dot_filename": None,
+        "dot_filename": "output.dot",
         "is_verbose": False,
     }
     explorer = Explorateur()
