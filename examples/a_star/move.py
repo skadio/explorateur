@@ -2,11 +2,18 @@ from explorateur import BaseMove
 
 
 class MyMove(BaseMove):
+    """A candidate route to a neighboring city.
 
-    def __init__(self, u):
-        # Move is the next vertex to visit
-        self.u: str = u
+    A* computes its priority as path_cost plus the heuristic for that city.
+    """
 
-    # String representation, also used for edge labels in DOT graph
+    def __init__(self, u: str, path_cost: int, order: int):
+        self.u = u
+        # Total road cost from the start to this destination, including this move.
+        self.path_cost = path_cost
+        # Break ties between equal priorities in the order moves were generated.
+        self.order = order
+
     def __str__(self) -> str:
-        return str(self.u)
+        """Use the destination city as the DOT edge label."""
+        return self.u

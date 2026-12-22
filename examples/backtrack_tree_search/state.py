@@ -10,7 +10,7 @@ class MyState(BaseState):
         # IMPORTANT: Make sure to initialize the base state
         super().__init__()
 
-        # State is variable domains, value assigments, and unassigned vars
+        # State is variable domains, value assignments, and unassigned vars
         self.var_to_domain: Dict[str, List[int]] = var_to_domain
         self.var_to_val: Dict[str, int] = {}
         self.unassigned: List[str] = list(self.var_to_domain.keys())
