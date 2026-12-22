@@ -1,5 +1,6 @@
 TODOs:
-BestFirsSearch -> split into MinFirstSearch and MaxFirstSearch
+BestFirstSearch -> split into MinFirstSearch and MaxFirstSearch
+
 3. Dijkstra's Shortest Path
 Network Delay Time (https://lnkd.in/gfNXS85p)
 
