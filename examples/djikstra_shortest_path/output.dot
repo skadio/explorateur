@@ -1,0 +1,21 @@
+digraph G {
+spline=line;
+"0
+Vertex 1
+Distance 0" -> "1
+Vertex 2
+Distance 1" [label="2"];
+"1
+Vertex 2
+Distance 1" -> "2
+Vertex 3
+Distance 2" [label="3"];
+"2
+Vertex 3
+Distance 2" -> "3
+Vertex 4
+Distance 3" [label="4"];
+"3
+Vertex 4
+Distance 3" [style=filled fillcolor=green];
+}
