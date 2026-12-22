@@ -1,19 +1,19 @@
-TODOs:
-BestFirstSearch -> split into MinFirstSearch and MaxFirstSearch
+[DONE] Implement A* Search
+[DONE] Split BestFirst as MinFirst and MaxFirst
 
-3. Dijkstra's Shortest Path
+[DO] Dijkstra's Shortest Path
 Network Delay Time (https://lnkd.in/gfNXS85p)
 
-7. Bellman-Ford Shortest Path (for negative weight graphs)
+[DO] Bellman-Ford Shortest Path (for negative weight graphs)
 Cheapest Flight Path (https://lnkd.in/gN26WWEc)
 
-4. Topological Sort
+[DO] Topological Sort
 Foreign Dictionary (https://lnkd.in/giA97-RK)
 
-5. Union-Find (Disjoint-set data structure)
+[DO] Union-Find (Disjoint-set data structure)
 Redundant Connection (https://lnkd.in/gN4qZdwi)
 
-6. Prim's or Kruskal's Minimum Spanning Tree
+[DO] Prim's or Kruskal's Minimum Spanning Tree
 Min Cost to Connect all Points (https://lnkd.in/gVNq7Euu)
 
 NOTES:

@@ -7,7 +7,8 @@ from explorateur.search.search_type import SearchType
 Num = Union[int, float]
 """Num type is defined as integer or float."""
 
-All_Exploration_Types = Union[ExplorationType.BestFirst, ExplorationType.BreadthFirst, ExplorationType.DepthFirst]
+All_Exploration_Types = Union[ExplorationType.BreadthFirst, ExplorationType.DepthFirst,
+                              ExplorationType.MinFirst, ExplorationType.MaxFirst]
 """All possible exploration types"""
 
 All_Search_Types = Union[SearchType.GraphSearch, SearchType.TreeSearch]

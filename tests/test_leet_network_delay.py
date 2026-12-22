@@ -103,7 +103,7 @@ class NetworkTest(BaseTest):
         args = {}
         args["initial_state"] = initial_state
         args["goal_state"] = None
-        args["exploration_type"] = ExplorationType.BestFirst()
+        args["exploration_type"] = ExplorationType.MinFirst()
         args["search_type"] = SearchType.GraphSearch()
         args["is_solution_path"] = True
         args["max_depth"] = 100

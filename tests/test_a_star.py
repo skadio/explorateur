@@ -10,7 +10,7 @@ def _search(graph, heuristic, start, goal):
     explorer.search(
         MyState(start, context),
         goal_state=MyState(goal, context),
-        exploration_type=ExplorationType.BestFirst(),
+        exploration_type=ExplorationType.MinFirst(),
         search_type=SearchType.TreeSearch(),
         max_depth=len(graph),
     )

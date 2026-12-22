@@ -41,7 +41,7 @@ class State(BaseState):
             State._found_solution = True
             
     def __lt__(self, other):
-        """For BestFirst search: compare states based on objective value (lower is better)"""
+        """Compare states based on objective value when priorities tie."""
         if self.solution is None:
             return False
         if other.solution is None:

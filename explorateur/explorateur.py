@@ -37,8 +37,8 @@ class Explorateur:
         Exploration Strategy:
             - BreadthFirst in uninformed fashion
             - DepthFirst in uninformed fashion
-            - BestFirst in informed fashion assuming an objective function evaluates the solution quality of a state.
-                By default, best-first search is minimization. To maximize, multiply the objective function by -1.
+            - MinFirst and MaxFirst in informed fashion using an objective function
+                to rank states by lower or higher values, respectively.
 
         To use Explorateur, you need to define BaseState and BaseMove, as in the quick start template.
     """
@@ -154,20 +154,20 @@ class Explorateur:
 
             # Pop the copied successor state from open for execution
             successor = self._open.remove()
-            current = successor._transition.previous_state
-            move = successor._transition.move
+            current = successor.transition.previous_state
+            move = successor.transition.move
             self._log("Current decision state: " + str(current))
             self._log("Current decision move: " + str(move))
 
             # Transition of the current state (there is no transition for initial moves)
-            self._log("Current transition: " + str(current._transition))
+            self._log("Current transition: " + str(current.transition))
 
             # Execute the move on a copy state
             if successor.execute(move):
                 self._log("Move is successful.")
 
                 successor.id = self.num_decisions - self.num_failed_decisions
-                self._log("Create next transition: " + str(successor._transition) +
+                self._log("Create next transition: " + str(successor.transition) +
                           " from ID: " + str(current.id) + " to ID: " + str(successor.id))
 
                 # Mark the decision as visited, if graph search
@@ -193,7 +193,7 @@ class Explorateur:
                         return False
             else:
                 # Skip failed move and infeasible successor, reset failed transition
-                successor._transition = None
+                successor.transition = None
                 self.num_failed_decisions += 1
                 self._log("Skip infeasible successor. Num fails: " + str(self.num_failed_decisions))
 
@@ -221,7 +221,7 @@ class Explorateur:
             self.total_time = time.perf_counter() - self._start_time
             self._log("Successful termination for state: " + str(state))
             self._log_finish("<<< FINISH SEARCH - SUCCESS - Solution Found!")
-            move = state._transition.move if state._transition else None
+            move = state.transition.move if state.transition else None
             self._log_dot(None, move, state, color=Constants.SUCCESS_NODE_COLOR)  # mark it green
             self._log_dot_file()
             return is_terminate, is_solution
@@ -230,11 +230,11 @@ class Explorateur:
 
         # If still within max depth bound, insert the successor into open states for exploration
         # Initial state does not have transition, so skip max depth for initial state
-        if state._transition:
-            if state._transition.depth >= max_depth:
+        if state.transition:
+            if state.transition.depth >= max_depth:
                 # Don't terminate the whole search, but don't generate new open nodes
                 self._log("Max depth reached, not inserting new open node.")
-                self._log_dot(None, state._transition.move, state, color=Constants.LIMIT_NODE_COLOR)
+                self._log_dot(None, state.transition.move, state, color=Constants.LIMIT_NODE_COLOR)
                 return is_terminate, is_solution
 
         # If no termination, add alternative moves to search -- decided by the user state!
@@ -250,13 +250,13 @@ class Explorateur:
 
             # Create a copy successor with next transition
             successor_state = cp.deepcopy(state)
-            transition = state._transition
+            transition = state.transition
             next_depth = transition.depth + 1 if transition else 1
             next_transition = Transition(previous_state=state, move=move, depth=next_depth)
-            successor_state._transition = next_transition
+            successor_state.transition = next_transition
 
             # Push successor to open storage for execution
-            self._log("Add open decision for executing " + str(successor_state._transition.move) + " on state\n" + str(state))
+            self._log("Add open decision for executing " + str(successor_state.transition.move) + " on state\n" + str(state))
             self._open.insert(successor_state)
 
         return is_terminate, is_solution
@@ -276,7 +276,7 @@ class Explorateur:
         if stop_cause:
             self.total_time = current_time - start
             self._log_finish("<<< FINISH SEARCH - STOP - No solution! " + stop_cause)
-            self._log_dot(None, state._transition.move, state, color=Constants.LIMIT_NODE_COLOR)  # mark it green
+            self._log_dot(None, state.transition.move, state, color=Constants.LIMIT_NODE_COLOR)  # mark it green
             self._log_dot_file()
             return True
         return False
@@ -316,7 +316,7 @@ class Explorateur:
         Returns:
             list: The list of explored states in reverse order.
         """
-        transition = state._transition
+        transition = state.transition
 
         # We reached the initial state, add it and return the path
         if transition is None:

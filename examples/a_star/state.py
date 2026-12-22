@@ -68,16 +68,16 @@ class MyState(BaseState):
 
     def get_objective(self) -> float:
         """Return f(n) = g(n) + h(n), the path cost plus the estimated remaining cost."""
-        # BestFirst scores the copy before execute() changes its city. The engine has
+        # MinFirst scores the copy before execute() changes its city. The engine has
         # already attached the pending move in _transition, so score its destination.
-        if self._transition is not None:
-            move = self._transition.move
+        if self.transition is not None:
+            move = self.transition.move
             return move.path_cost + self.context.heuristic[move.u]
         return self.cost_backward + self.context.heuristic[self.v]
 
     def __lt__(self, other: "MyState") -> bool:
         # The heap compares pending state copies when their priorities tie.
-        return self._transition.move.order < other._transition.move.order
+        return self.transition.move.order < other.transition.move.order
 
     def __str__(self) -> str:
         """Label the city and its costs in logs and DOT nodes."""

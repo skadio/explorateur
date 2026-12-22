@@ -3,8 +3,12 @@ from typing import NamedTuple
 
 class ExplorationType(NamedTuple):
 
-    class BestFirst(NamedTuple):
-        # _storage: _Storage = _Storage.PriorityQueue()
+    class MinFirst(NamedTuple):
+        # _storage: _Storage = _Storage.MinPriorityQueue()
+        pass
+
+    class MaxFirst(NamedTuple):
+        # _storage: _Storage = _Storage.MaxPriorityQueue()
         pass
 
     class BreadthFirst(NamedTuple):

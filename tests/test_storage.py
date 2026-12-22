@@ -2,7 +2,7 @@ from tests.test_base import BaseTest, EmptyState
 from explorateur.state.storage.queue import Queue
 from explorateur.state.storage.stack import Stack
 from explorateur.state.storage.hash import HashSet
-from explorateur.state.storage.priority_queue import PriorityQueue
+from explorateur.state.storage.priority_queue import MinPriorityQueue, MaxPriorityQueue
 from tests.test_base import BaseTest, MyState, MyMove
 
 
@@ -75,15 +75,20 @@ class StorageTest(BaseTest):
         self.assertEqual(h.size(), 1)
 
 
-    def test_priority_queue(self):
-        # TODO
-        pass
-        # pq = PriorityQueue()
-        # b1 = StorageState(1)
-        # b2 = StorageState(2)
-        # pq.insert(b1)
-        # pq.insert(b2)
-        # self.assertEqual(pq.size(), 2)
-        # res = pq.remove()
-        # self.assertEqual(res, b2)
-        # self.assertFalse(pq.is_empty())
+    def test_min_priority_queue(self):
+        pq = MinPriorityQueue()
+        low = StorageState(2)
+        high = StorageState(1)
+        pq.insert(high)
+        pq.insert(low)
+        self.assertEqual(pq.remove(), low)
+        self.assertEqual(pq.remove(), high)
+
+    def test_max_priority_queue(self):
+        pq = MaxPriorityQueue()
+        low = StorageState(2)
+        high = StorageState(1)
+        pq.insert(low)
+        pq.insert(high)
+        self.assertEqual(pq.remove(), high)
+        self.assertEqual(pq.remove(), low)

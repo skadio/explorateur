@@ -21,7 +21,7 @@ class BranchAndBound:
     def objective_function(self, state):
         return state.get_objective()
 
-    def solve(self, var_selection_strategy="weighted", exploration_type="best_first"):
+    def solve(self, var_selection_strategy="weighted", exploration_type="min_first"):
         # Reset class variables before starting a new search
         State._lp_instance = None
         State._best_objective = float("inf")
@@ -37,12 +37,12 @@ class BranchAndBound:
             self.lp_instance, var_selection_strategy=var_selection_strategy
         )
 
-        # Search type - Use BestFirst for branch and bound (always explore lowest bound first)
-        exp_type = ExplorationType.BestFirst()
+        # Search type - Use MinFirst for branch and bound (always explore lowest bound first)
+        exp_type = ExplorationType.MinFirst()
         
         # Run search
         print(
-            f"Starting Explorateur search with BestFirst strategy and {var_selection_strategy} variable selection"
+            f"Starting Explorateur search with MinFirst strategy and {var_selection_strategy} variable selection"
         )
         print(f"Problem has {self.lp_instance.num_variables} variables and {self.lp_instance.num_constraints} constraints")
 
