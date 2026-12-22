@@ -22,4 +22,4 @@ class MyMove(BaseMove):
 
     def __str__(self) -> str:
         """Use the destination city as the DOT edge label."""
-        return self.u
+        return str(self.u)
