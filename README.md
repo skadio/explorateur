@@ -118,14 +118,19 @@ Explorateur can be installed from PyPI using `pip install explorateur`
 
 <details>
 <summary><b> Install from source</b></summary> <br>
-Alternatively, you can build a wheel package on your platform from scratch using the source code:
+Install directly from a checkout:
 
 ```bash
 git clone https://github.com/skadio/explorateur.git
 cd explorateur
-pip install setuptools wheel # if wheel is not installed
-python setup.py sdist bdist_wheel
-pip install dist/explorateur-X.X.X-py3-none-any.whl
+python -m pip install .
+```
+
+To build a wheel and source distribution in `dist/`:
+
+```bash
+python -m pip install build
+python -m build
 ```
 </details>
 

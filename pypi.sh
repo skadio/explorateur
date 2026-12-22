@@ -1,6 +1,7 @@
 #!/bin/bash
 
-# pip install twine # if twine is not installed
-# pip install setuptools wheel # if wheel is not installed
-python setup.py sdist bdist_wheel
-twine upload dist/* --verbose
+set -e
+
+# Install the release tools with python -m pip install build twine
+python -m build
+python -m twine upload dist/* --verbose

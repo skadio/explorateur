@@ -1,0 +1,24 @@
+[build-system]
+requires = ["flit_core>=3.12,<5"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "explorateur"
+description = "State space search"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "Apache-2.0"
+license-files = ["LICENSE.md"]
+dependencies = ["ortools"]
+dynamic = ["version"]
+classifiers = [
+    "Programming Language :: Python :: 3.8",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/skadio/explorateur"
+Source = "https://github.com/skadio/explorateur"
+
+[tool.flit.sdist]
+include = ["requirements.txt"]
