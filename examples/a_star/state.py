@@ -32,6 +32,7 @@ class MyState(BaseState):
     def is_terminate(self, goal_state: 'MyState') -> bool:
         if goal_state:
             return self.v == goal_state.v
+        return False
 
     # Execute the move on the state, return success flag
     def execute(self, move: MyMove) -> bool:
