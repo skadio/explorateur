@@ -21,4 +21,4 @@ Homepage = "https://github.com/skadio/explorateur"
 Source = "https://github.com/skadio/explorateur"
 
 [tool.flit.sdist]
-include = ["requirements.txt"]
+include = ["requirements.txt", "AGENTS.md", ".github/skills/explorateur/SKILL.md"]

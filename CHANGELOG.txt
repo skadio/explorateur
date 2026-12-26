@@ -3,6 +3,12 @@ CHANGELOG
 =========
 
 -------------------------------------------------------------------------------
+December 26, 2026 1.4.1
+-------------------------------------------------------------------------------
+- Added AGENTS.md and .github/skills/explorateur/SKILL.md to the repository.
+- Included agent guidance in the source distribution and linked the skill from the README.
+
+-------------------------------------------------------------------------------
 December 22, 2026 1.4.0
 -------------------------------------------------------------------------------
 - Fixed A* search issue
